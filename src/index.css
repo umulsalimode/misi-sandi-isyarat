@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-scout-brown: #5c3a21;
+  --color-scout-brown-light: #7c5233;
+  --color-forest: #2e5e4e;
+  --color-forest-dark: #1f4236;
+  --color-forest-light: #3f7c67;
+  --color-parchment: #f5ece0;
+  --color-parchment-card: #fffaf2;
+  --color-parchment-deep: #eadbc6;
+  --color-ember: #d96b27;
+  --color-ember-light: #f08c42;
+  --color-ink: #2d2016;
+  --color-ink-muted: #655140;
+
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--color-parchment);
+    color: var(--color-ink);
+  }
+}
+
+/* Subtle topographic map contour background */
+.topo-bg {
+  background-color: #f5ece0;
+  background-image:
+    radial-gradient(ellipse 68% 44% at 15% 18%, rgba(46, 94, 78, 0.055) 0%, transparent 70%),
+    radial-gradient(ellipse 52% 38% at 88% 72%, rgba(217, 107, 39, 0.055) 0%, transparent 70%),
+    repeating-radial-gradient(
+      circle at 20% 80%,
+      transparent 0px,
+      transparent 28px,
+      rgba(92, 58, 33, 0.032) 29px,
+      transparent 30px
+    ),
+    repeating-radial-gradient(
+      circle at 82% 20%,
+      transparent 0px,
+      transparent 36px,
+      rgba(46, 94, 78, 0.03) 37px,
+      transparent 38px
+    );
+}
+
+/* Stamp reveal animation */
+@keyframes stampPop {
+  0% {
+    transform: scale(1.6) rotate(-14deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(0.94) rotate(3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-stamp {
+  animation: stampPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pulseLantern {
+  0%, 100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.lantern-on {
+  filter: drop-shadow(0 0 18px rgba(245, 190, 65, 0.9)) drop-shadow(0 0 36px rgba(217, 107, 39, 0.55));
+}
+
+/* Safe area padding for mobile PWA */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(92, 58, 33, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
